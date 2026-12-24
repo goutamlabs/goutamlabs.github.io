@@ -27,11 +27,11 @@ const CONFIG = {
 
 const SYSTEMS_DATA = {
   beacon: {
-    category: 'Observability & Governance',
-    title: 'Beacon',
-    subtitle: 'Plug-and-Play AI Observability, Evals & Guardrails',
+    category: 'Observability · AgentOps',
+    title: 'Beacon: Deterministic AgentOps & Governance Engine',
+    subtitle: 'Zero-touch OpenInference telemetry paired with deterministic compliance guardrails and independent RAGAS/DeepEval quality auditing.',
     problem:
-      'Enterprise GenAI teams often ship agents without unified telemetry, making it hard to trace where token spend, latency spikes, PII leaks, or prompt injections occur across multi-step workflows.',
+      'Building an agent is easy; making it reliable without AI slop or self-grading bias is hard. Teams need full trace visibility alongside deterministic compliance gates that agents cannot alter or bypass.',
     diagram:
 `[App Entrypoint: init_beacon()]
         │
@@ -40,51 +40,55 @@ const SYSTEMS_DATA = {
   ├── Orchestrator ──▶ Agent ──▶ LLM Call (Tokens / Cost / Latency)
   └── Tool Execution ──▶ Vector / SQL DB
         │
-        ├──▶ [Elasticsearch Telemetry Store & Dashboards]
-        └──▶ [Inline Evals: PII · Prompt Injection · Groundedness]`,
+        ├──▶ [Deterministic Policy Gates: HIPAA/GDPR PII · Prompt-Injection Block]
+        ├──▶ [Independent Quality Audit: DeepEval / RAGAS (Groundedness · Faithfulness)]
+        └──▶ [Elasticsearch Root-Cause Trace Index]`,
     architecture:
-      'Designed an enterprise-wide, plug-and-play observability boilerplate initialised from the application entry point. Instrumented end-to-end OpenTelemetry and OpenInference traces across orchestration, agents, LLM calls, tools, and database operations, routing telemetry to Elasticsearch while integrating response-quality, PII, and prompt-injection evaluations.',
+      'Beacon decouples agent execution from self-grading by capturing end-to-end OpenTelemetry and OpenInference traces across orchestrator, LLM, tool, and database spans. It enforces deterministic policy gates (HIPAA/GDPR PII redaction and prompt-injection blocking that agents cannot alter or bypass) alongside independent DeepEval scoring for groundedness, relevance, and faithfulness, indexed in Elasticsearch for root-cause trace inspection.',
     outcome:
-      'Eliminated per-app instrumentation friction, enabled trace drill-down from response behaviour to exact cost and latency drivers, and unified operational telemetry with AI safety signals.',
-    tags: ['OpenTelemetry', 'OpenInference', 'Elasticsearch', 'DeepEval', 'MLflow', 'PII & Injection Eval'],
+      'Eliminates per-app instrumentation friction, prevents agents from bypassing compliance guardrails, and gives engineers root-cause trace inspection across cost, latency, and quality.',
+    tags: ['OpenTelemetry', 'OpenInference', 'Deterministic Guardrails', 'DeepEval', 'Elasticsearch'],
   },
   omnireason: {
-    category: 'Multi-Agent Systems',
-    title: 'OmniReason',
-    subtitle: 'Hierarchical Multi-Agent Research & Analytics Engine',
+    category: 'Agentic Systems · Indian Markets',
+    title: 'OmniReason: Multi-Agent Equity Research Engine',
+    subtitle: 'Planner–Verifier synthesis engine unifying grounded SQL retrieval, Agentic RAG, Indian market MCPs, and a deterministic Quant Harness.',
     problem:
-      'Complex analytical and research questions cannot be solved by single-pass RAG; they require decomposing goals across structured databases, unstructured documents, live web context, and verifiable statistical/ML computation.',
+      'NSE/BSE equity research requires synthesizing proprietary structured tables, dense SEBI DRHPs, annual reports, earnings concalls, live market feeds, and quantitative valuation models without schema errors or hallucinated citations.',
     diagram:
-`[Root Planner] ◄──(Iterative Refinement)──► [Critic & Groundedness Gate]
+`[Central Planner] ◄──(Citation Grounding)──► [Verifier Gate]
       │
-      ├──▶ Structured Agent   (NL-to-SQL · Relational Schemas)
-      ├──▶ Unstructured Agent (Agentic RAG · Reranking)
-      ├──▶ Web Search Agent   (SerpApi · OpenAI API)
-      └──▶ Code Sandbox       (ML Algorithms · Statistical Testing)`,
+      ├── 1. Local-First: NL-to-SQL (Schema & Syntax Verification Loop)
+      ├── 2. Local-First: Agentic RAG (SEBI DRHPs · Annual Reports · Concalls)
+      ├── 3. Enrichment:  Macro/Micro Web Search + Indian Market MCPs (Kite MCP / Dhan MCP)
+      └── 4. Execution:   Isolated Quant Harness (Valuation & Statistical Tests)`,
     architecture:
-      'Engineered a hierarchical multi-agent architecture where a root Planner decomposes tasks and delegates to specialist sub-agents across structured data (NL-to-SQL), unstructured documents, and web search, paired with an isolated code-execution harness for ML algorithms and statistical testing. A Critic loop reviews intermediate outputs and enforces groundedness checks.',
+      'A framework-agnostic research architecture for NSE/BSE equities. A central Planner enforces a local-first retrieval hierarchy, running NL-to-SQL with an automated schema/syntax verification loop over proprietary tables and Agentic RAG across SEBI DRHPs, annual reports, and earnings concalls, before enriching with macro/micro web search and Indian Market MCPs (Kite MCP / Dhan MCP). All valuation models and statistical tests execute inside an isolated Quant Harness, gated by a Verifier.',
     outcome:
-      'Delivered auditable, multi-step research synthesis backed by statistical rigour and automated verification that every claim traces to retrieved evidence.',
-    tags: ['LangGraph', 'OpenAI Agents SDK', 'NL-to-SQL', 'Code Sandbox', 'Statistical Testing', 'Groundedness'],
+      'Delivers institutional-grade equity research synthesis where every metric, ratio, and valuation output is deterministically computed and strictly grounded in verified citations.',
+    tags: ['Agentic RAG', 'NL-to-SQL Loop', 'Indian Market MCP', 'Quant Harness', 'Planner–Verifier'],
   },
   axiom: {
-    category: 'Semantic Layer · MCP',
-    title: 'Axiom',
-    subtitle: 'Enterprise Ontology & Semantic Access Layer',
+    category: 'Context & Ontology · MCP',
+    title: 'Axiom: Sovereign Enterprise Ontology & MCP Layer',
+    subtitle: "Own your ontology instead of renting a vendor's: capture first-mover advantage and move freely across any data or model layer.",
     problem:
-      'LLM agents struggle when enterprise knowledge is split between undocumented relational tables and unstructured document silos, leading to hallucinated SQL joins and fragmented retrieval.',
+      "Proprietary database ontologies lock organizations inside a single vendor's walls, while waiting to map enterprise data means digging a well when the house is on fire.",
     diagram:
-`[AI Agents / Downstream Apps]
-        │  (Model Context Protocol)
+`[Any Frontier Model / AI Agent]
+        │  (Open Model Context Protocol)
         ▼
-[Axiom MCP Server]
-  ├── Structured Ontology  (Tables · Keys · Joins · Business Definitions)
-  └── Unstructured Graph   (Knowledge Graph · Embeddings · Hybrid Search)`,
+[Axiom Sovereign MCP Layer]
+  ├── Relational Ontology  (Schemas · Keys · Joins · KPIs)
+  └── Document & Graph     (GraphRAG · Embeddings · Hybrid Search)
+        │
+        ▼
+[Any Storage Layer: Zero Vendor Lock-In]`,
     architecture:
-      'Designed a semantic access layer exposed through a Model Context Protocol (MCP) server. Modelled structured data semantics (tables, keys, relationships, and business descriptions) alongside unstructured knowledge in a graph with embeddings and hybrid retrieval.',
+      'Axiom puts a self-owned domain ontology in your hands, unifying relational schemas, KPIs, and document graphs via open Model Context Protocol (MCP). It decouples semantic definitions from underlying databases and LLM providers so teams can traverse across any storage or model layer without lock-in.',
     outcome:
-      'Created a consistent, protocol-native discovery and retrieval path so any MCP-compatible agent can query connected enterprise context reliably.',
-    tags: ['MCP Server', 'Enterprise Ontology', 'GraphRAG', 'Azure AI Search', 'Hybrid Retrieval'],
+      'Delivers deep organizational visibility, zero vendor lock-in, and first-mover advantage on every frontier model release.',
+    tags: ['Model Context Protocol', 'Sovereign Ontology', 'GraphRAG', 'Zero Lock-In', 'First-Mover AI'],
   },
 };
 
