@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoutamLabs | Full-Stack AI Engineering, Research &amp; Learning Initiative</title>
+  <meta name="description" content="GoutamLabs (goutamlabs.in) is an independent AI engineering and learning initiative spanning multimodal AI, fine-tuning, agentic systems, MCP ontologies, LLMOps, and cloud scale." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('goutamlabs-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="GoutamLabs Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>GoutamLabs</strong>
+          <span class="brand-sub mono">goutamlabs.in</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Initiative</a>
+        <a href="playground.html">Architecture &amp; Playground</a>
+        <a href="learning.html">Learning Hub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="goutam.html" class="btn btn-primary btn-sm">About Me</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="index.html">Initiative</a>
+      <a href="playground.html">Architecture &amp; Playground</a>
+      <a href="learning.html">Learning Hub</a>
+      <a href="goutam.html">About Me</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          Independent AI Lab · Exploration · Mentorship
+        </div>
+
+        <h1 class="hero-title">
+          Applying frontier AI to solve real-world problems, reliably.
+        </h1>
+
+        <p class="hero-lead">
+          <strong>GoutamLabs</strong> is a personal AI engineering lab focused on solving real-world problems through experimental prototypes, validating what works at production scale, and teaching and mentoring builders along the way.
+        </p>
+
+        <div class="hero-actions">
+          <a href="playground.html" class="btn btn-primary">
+            Explore Lab Playground
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="goutam.html" class="btn btn-secondary">About Me</a>
+        </div>
+
+        <!-- 3-Column Lab Mission -->
+        <div class="principles-strip" style="margin-top: 0; margin-bottom: 32px; padding-top: 0; border-top: none;">
+          <div class="principle-item">
+            <span class="mono principle-num">01</span>
+            <div>
+              <h4>Explore &amp; Innovate</h4>
+              <p>Testing frontier AI scenarios across multimodal pipelines, fine-tuning, and autonomous agents to tackle real-world operational bottlenecks.</p>
+            </div>
+          </div>
+          <div class="principle-item">
+            <span class="mono principle-num">02</span>
+            <div>
+              <h4>Solve &amp; Validate</h4>
+              <p>Turning feasibility experiments into practical, production-ready architectures with measurable real-world impact in the Playground.</p>
+            </div>
+          </div>
+          <div class="principle-item">
+            <span class="mono principle-num">03</span>
+            <div>
+              <h4>Teach &amp; Mentor</h4>
+              <p>Translating lessons from real-world problem solving into clear engineering guides and mentoring cohorts in the Learning Hub.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Card Split -->
+        <div class="grid-2">
+          <a href="playground.html" class="card portal-card">
+            <span class="pill mono">01 / Systems &amp; Blueprints</span>
+            <h3>Architecture &amp; AI Playground</h3>
+            <p>Interactive architectural blueprints and reference sandboxes covering zero-touch telemetry, multi-agent orchestration, and MCP knowledge layers.</p>
+            <span class="text-btn">Inspect Systems →</span>
+          </a>
+
+          <a href="goutam.html" class="card portal-card">
+            <span class="pill mono">02 / About Me</span>
+            <h3>About Me: Goutam Jain</h3>
+            <p>Who I am, builder mindset, Anthropic &amp; Databricks certifications, career path, and downloadable resume.</p>
+            <span class="text-btn">View About Me →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Layer Full-Stack AI Focus -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">Research &amp; Engineering Scope</span>
+          <h2 class="section-title">Full-stack AI coverage</h2>
+          <p class="section-subtitle">
+            From raw multimodal signals and model alignment up through agentic orchestration, observability, and cloud-scale deployment.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card pillar-card">
+            <div class="card-index mono">01 / Modalities</div>
+            <h3>Multimodal Intelligence</h3>
+            <p>Audio, video, image, and text understanding, generation, and real-time streaming pipelines across vision-language and speech models.</p>
+            <ul class="tag-list">
+              <li>Speech &amp; Audio</li>
+              <li>Computer Vision</li>
+              <li>Video Understanding</li>
+              <li>Image &amp; Video Gen</li>
+              <li>Real-Time Voice</li>
+              <li>Document AI</li>
+            </ul>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="card-index mono">02 / Models</div>
+            <h3>Training, Fine-Tuning &amp; Alignment</h3>
+            <p>Supervised fine-tuning (SFT), LoRA/QLoRA, preference alignment (RLHF/DPO), synthetic data generation, and domain adaptation.</p>
+            <ul class="tag-list">
+              <li>Pre-Training</li>
+              <li>SFT &amp; LoRA / QLoRA</li>
+              <li>RLHF / DPO</li>
+              <li>Synthetic Data</li>
+              <li>Distillation</li>
+              <li>Quantization</li>
+            </ul>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="card-index mono">03 / Memory &amp; Data</div>
+            <h3>Context, RAG &amp; Knowledge Layers</h3>
+            <p>Agentic RAG, GraphRAG, knowledge graphs &amp; ontologies, hybrid vector-keyword retrieval, and standardized Model Context Protocol (MCP) servers.</p>
+            <ul class="tag-list">
+              <li>Agentic RAG</li>
+              <li>GraphRAG</li>
+              <li>Knowledge Graphs</li>
+              <li>MCP Servers</li>
+              <li>Vector Databases</li>
+              <li>Hybrid Reranking</li>
+            </ul>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="card-index mono">04 / Autonomy</div>
+            <h3>Agentic Systems &amp; Skills</h3>
+            <p>Hierarchical multi-agent orchestration, planner–critic loops, deterministic tool execution, stateful recovery, and modular agent skills.</p>
+            <ul class="tag-list">
+              <li>Multi-Agent</li>
+              <li>Tool Calling</li>
+              <li>Memory &amp; State</li>
+              <li>Planning &amp; Critics</li>
+              <li>Agent Skills</li>
+              <li>Code Sandboxes</li>
+            </ul>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="card-index mono">05 / Reliability</div>
+            <h3>LLMOps, AgentOps &amp; Governance</h3>
+            <p>Zero-touch OpenTelemetry tracing, automated evals, PII &amp; prompt-injection guardrails, dynamic model routing, and unit economics.</p>
+            <ul class="tag-list">
+              <li>Distributed Tracing</li>
+              <li>Automated Evals</li>
+              <li>Guardrails &amp; PII</li>
+              <li>Red-Teaming</li>
+              <li>Model Routing</li>
+              <li>Cost &amp; Latency Ops</li>
+            </ul>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="card-index mono">06 / Infrastructure</div>
+            <h3>Cloud, Inference &amp; Scale</h3>
+            <p>High-throughput serving, container orchestration with Docker &amp; Kubernetes, AWS/Azure/Databricks platforms, and CI/CD for reliable cloud deployment.</p>
+            <ul class="tag-list">
+              <li>Model Serving</li>
+              <li>Docker &amp; Kubernetes</li>
+              <li>AWS · Azure · GCP</li>
+              <li>Databricks</li>
+              <li>CI/CD Pipelines</li>
+              <li>Cloud Architecture</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>GoutamLabs</strong> · <span class="mono">goutamlabs.in</span>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Initiative</a> ·
+        <a href="playground.html">Architecture &amp; Playground</a> ·
+        <a href="learning.html">Learning Hub</a> ·
+        <a href="goutam.html">Goutam Jain</a> ·
+        <span>© <span id="year"></span></span>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 10px;">
+      <p style="margin: 0; font-size: 0.78rem; color: var(--text-muted);">
+        Reference architectures and sandboxes on GoutamLabs are independent educational blueprints built on personal time.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>

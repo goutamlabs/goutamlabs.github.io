@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members — GoutamLabs | Architects, Engineers &amp; Educators</title>
+  <meta name="description" content="Meet the engineers, AI architects, and educators contributing to the GoutamLabs initiative." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('goutamlabs-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="GoutamLabs Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>GoutamLabs</strong>
+          <span class="brand-sub mono">goutamlabs.in</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Initiative</a>
+        <a href="learning.html">Learning</a>
+        <a href="playground.html">Playground</a>
+        <a href="members.html" class="active">Members</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="goutam.html" class="btn btn-primary btn-sm">Founder Profile</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="index.html">Initiative</a>
+      <a href="learning.html">Learning</a>
+      <a href="playground.html">Playground</a>
+      <a href="members.html">Members</a>
+      <a href="goutam.html">Founder Profile</a>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker mono">GoutamLabs · Members</span>
+        <h1 class="section-title">Builders, architects &amp; educators</h1>
+        <p class="section-subtitle">
+          Each member maintains an independent profile with their verified credentials, resume, and architectural contributions.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card member-card">
+          <div class="system-top">
+            <span class="pill mono">Founder · Principal AI Architect</span>
+            <span class="mono muted" style="font-size: 0.78rem;">Gurugram, India</span>
+          </div>
+          <h3>Goutam Jain</h3>
+          <p class="system-subtitle-line">Associate AI Engineer @ Fractal Analytics · Claude Certified Architect (970)</p>
+          <p>
+            Specializes in enterprise AI solution architecture, hierarchical multi-agent systems (OmniReason), semantic MCP ontologies (Axiom), and zero-touch LLMOps observability (Beacon).
+          </p>
+          <ul class="tag-list">
+            <li>Multi-Agent Systems</li>
+            <li>MCP &amp; GraphRAG</li>
+            <li>OpenTelemetry</li>
+            <li>87.5% Cost Optimization</li>
+          </ul>
+          <div class="card-footer member-actions">
+            <a href="goutam.html" class="btn btn-primary btn-sm">View Profile &amp; Resume →</a>
+            <a href="https://www.linkedin.com/in/goutam-jain-1108gj/" target="_blank" rel="noopener noreferrer" class="text-btn">LinkedIn ↗</a>
+          </div>
+        </article>
+
+        <article class="card member-card member-invite">
+          <div class="system-top">
+            <span class="pill mono">Open Collaboration</span>
+            <span class="mono muted" style="font-size: 0.78rem;">Contributors</span>
+          </div>
+          <h3>Join GoutamLabs</h3>
+          <p class="system-subtitle-line">AI Engineers · Researchers · Technical Educators</p>
+          <p>
+            Building open-source AI prototypes, multimodal experiments, or deep-dive technical guides? Onboard your own member profile, showcase your work, and publish in the Learning Hub.
+          </p>
+          <ul class="tag-list">
+            <li>Personal Profile Page</li>
+            <li>Playground Hosting</li>
+            <li>Learning Articles</li>
+          </ul>
+          <div class="card-footer">
+            <a href="goutam.html#inquire" class="btn btn-secondary btn-sm">Collaborate With Us →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>GoutamLabs</strong> · <span class="mono">goutamlabs.in</span>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Initiative</a> ·
+        <a href="learning.html">Learning</a> ·
+        <a href="playground.html">Playground</a> ·
+        <span>© <span id="year"></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
