@@ -175,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  initExperienceYears();
   initThemeToggle();
   initMobileMenu();
   initSystemFilters();
@@ -189,6 +190,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initInquiryForm();
   initScrollReveals();
 });
+
+function initExperienceYears() {
+  const el = document.getElementById('experience-years');
+  if (!el) return;
+  const start = new Date(2022, 7, 1); // Aug 2022 (Freelance AI Engineering start)
+  const now = new Date();
+  const years = Math.max(2, (now - start) / (1000 * 60 * 60 * 24 * 365.25));
+  el.textContent = years.toFixed(1);
+}
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -433,7 +443,7 @@ function initNotesPage() {
 
   if (slug && NOTES_DATA[slug]) {
     const note = NOTES_DATA[slug];
-    document.title = `${note.title} | Goutam Jain | goutamlabs.in`;
+    document.title = `${note.title} | Goutam Jain | goutamlabs.github.io`;
     document.getElementById('article-category').textContent = note.category;
     document.getElementById('article-title').textContent = note.title;
     document.getElementById('article-meta').textContent = `${note.readTime} · By Goutam Jain`;
@@ -562,7 +572,7 @@ function initInquiryForm() {
       email,
       organization,
       message,
-      source: window.location.hostname || 'goutamlabs.in',
+      source: window.location.hostname || 'goutamlabs.github.io',
     };
 
     if (!CONFIG.GOOGLE_SHEETS_WEBAPP_URL) {

@@ -430,6 +430,19 @@ body {
   margin: 0 0 22px;
 }
 
+.hero-lead-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.hero-lead-stack .hero-lead {
+  font-size: 1.04rem;
+  line-height: 1.68;
+  margin: 0;
+}
+
 .hero-lead {
   font-size: 1.12rem;
   line-height: 1.65;
