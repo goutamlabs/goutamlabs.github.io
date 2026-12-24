@@ -803,7 +803,46 @@ body {
 
 .credential-card .pill {
   display: inline-block;
+  margin-bottom: 0;
+}
+
+.credential-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 12px;
+}
+
+.credential-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.credential-badge-img {
+  background: #FFFFFF;
+  padding: 2px;
+}
+
+.credential-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.credential-badge svg {
+  width: 24px;
+  height: 24px;
 }
 
 /* Inquire / Form */

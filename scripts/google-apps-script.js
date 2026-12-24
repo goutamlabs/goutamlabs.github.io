@@ -1,20 +1,19 @@
 /**
- * Google Apps Script — Save GoutamLabs Inquiry Form submissions to Google Sheets (Google Drive)
- *
- * Setup:
- * 1. Create a Google Sheet in Google Drive (e.g. "GoutamLabs Inquiries").
- * 2. Add headers in Row 1: Timestamp | Intent | Name | Email | Organization | Message | Source
- * 3. Open Extensions -> Apps Script, paste this code, and save.
- * 4. Click Deploy -> New deployment -> Web app:
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 5. Copy the Web App URL and paste it into CONFIG.GOOGLE_SHEETS_WEBAPP_URL in script.js.
+ * Google Apps Script — Save GoutamLabs Inquiry Form submissions to Google Sheets
+ * and email goutam.jain.tech@gmail.com on every new submission.
  */
 
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     var data = JSON.parse(e.postData.contents);
+
+    // Simple spam guard: ignore empty or bot-honeypot submissions
+    if (data.website || !data.name || !data.email || !data.message) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ignored' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     sheet.appendRow([
       data.timestamp || new Date().toISOString(),
@@ -26,12 +25,19 @@ function doPost(e) {
       data.source || '',
     ]);
 
-    // Optional: send yourself an email notification on every new lead
-    // MailApp.sendEmail({
-    //   to: 'goutam.jain.tech@gmail.com',
-    //   subject: '[GoutamLabs] New ' + (data.intent || 'Inquiry') + ' from ' + (data.name || 'Visitor'),
-    //   body: 'Name: ' + data.name + '\nEmail: ' + data.email + '\nOrg: ' + data.organization + '\n\n' + data.message
-    // });
+    // Email notification to you on every submission
+    MailApp.sendEmail({
+      to: 'goutam.jain.tech@gmail.com',
+      replyTo: data.email,
+      subject: '[GoutamLabs · ' + (data.intent || 'Inquiry') + '] ' + data.name,
+      body:
+        'Topic: ' + (data.intent || 'N/A') + '\n' +
+        'Name: ' + data.name + '\n' +
+        'Email: ' + data.email + '\n' +
+        'Organization: ' + (data.organization || 'N/A') + '\n' +
+        'Source: ' + (data.source || 'goutamlabs.github.io') + '\n\n' +
+        'Message:\n' + data.message
+    });
 
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok' }))

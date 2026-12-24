@@ -4,7 +4,7 @@
 
 const CONFIG = {
   // Paste your deployed Google Apps Script Web App URL here to store inquiries in Google Sheets:
-  GOOGLE_SHEETS_WEBAPP_URL: '',
+  GOOGLE_SHEETS_WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbx2m7bYACgIaSxE28aR8P49ZWZn9oO7IgQ1v1s7MCMX8iIkL8YXi3-ooAD52xuTf2eBbg/exec',
   // Paste your public Google Drive Resume PDF link here (e.g. https://drive.google.com/file/d/.../view):
   GOOGLE_DRIVE_RESUME_URL: 'https://drive.google.com/file/d/1SFIOCRg9m4VHc9eKD0KmOjlIVKD82Sel/view?usp=sharing',
   CONTACT_EMAIL: 'goutam.jain.tech@gmail.com',
@@ -572,17 +572,21 @@ function initInquiryForm() {
       email,
       organization,
       message,
+      website: form.website ? form.website.value.trim() : '',
       source: window.location.hostname || 'goutamlabs.github.io',
     };
 
+    const subject = encodeURIComponent(`[GoutamLabs · ${intent}] Inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || 'N/A'}\nTopic: ${intent}\n\n${message}`
+    );
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.CONTACT_EMAIL)}&su=${subject}&body=${body}`;
+    const mailtoUrl = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
     if (!CONFIG.GOOGLE_SHEETS_WEBAPP_URL) {
-      const subject = encodeURIComponent(`[GoutamLabs · ${intent}] Inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || 'N/A'}\nIntent: ${intent}\n\n${message}`
-      );
-      window.location.href = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
       statusEl.className = 'form-status success';
-      statusEl.textContent = 'Opened your email client (connect Google Sheets URL in script.js for direct Drive storage).';
+      statusEl.innerHTML = `Opened Gmail compose. <a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;">Use default mail app</a>`;
       return;
     }
 
@@ -598,15 +602,16 @@ function initInquiryForm() {
       });
 
       form.reset();
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
       statusEl.className = 'form-status success';
-      statusEl.textContent = 'Inquiry saved. Thank you, I will respond shortly.';
-      showToast('Inquiry submitted successfully.');
+      statusEl.innerHTML = `Inquiry saved &amp; Gmail compose opened. <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Open Gmail ↗</a>`;
+      showToast('Inquiry saved.');
     } catch (err) {
       statusEl.className = 'form-status error';
-      statusEl.textContent = `Could not send automatically. Please email ${CONFIG.CONTACT_EMAIL}.`;
+      statusEl.innerHTML = `Could not save automatically. <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Send via Gmail ↗</a>`;
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Inquiry';
+      submitBtn.textContent = 'Send Message';
     }
   });
 }

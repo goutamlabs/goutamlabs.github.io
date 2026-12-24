@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=4" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
   <script>
     (function () {
       try {
@@ -85,7 +85,7 @@
 
             <div class="hero-lead-stack">
               <p class="hero-lead">
-                With <span id="experience-years">4.4</span> years of experience, starting with two years of freelancing during college and now building enterprise AI at <strong>Fractal Analytics</strong>, I'm driven by a simple rule: I'm productively lazy.
+                With <span id="experience-years">4.4</span> years of experience, starting with a year and a half of freelancing during college and now building enterprise AI at <strong>Fractal Analytics</strong>, I'm driven by a simple rule: I'm productively lazy.
               </p>
               <p class="hero-lead">
                 I hate doing the same manual task twice, so I'd rather spend extra effort upfront engineering solid, repeatable systems that solve real problems and hold up in production without constant babysitting. Shipping end-to-end software early on taught me how to own problems from zero to one.
@@ -216,7 +216,12 @@
 
         <div class="credentials-grid">
           <div class="card credential-card credential-featured">
-            <span class="pill mono">Anthropic · Score: 970</span>
+            <div class="credential-top">
+              <span class="pill mono">Anthropic · Score: 970</span>
+              <div class="credential-badge credential-badge-img" title="Claude Certified Architect – Professional Badge">
+                <img src="assets/images/badges/claude-architect.png" alt="Claude Certified Architect – Professional badge" />
+              </div>
+            </div>
             <h3>Claude Certified Architect – Professional</h3>
             <p>Anthropic architectural certification validating production system design, context engineering, tool use, and safe agentic patterns.</p>
             <div class="card-footer">
@@ -224,7 +229,12 @@
             </div>
           </div>
           <div class="card credential-card">
-            <span class="pill mono">Databricks</span>
+            <div class="credential-top">
+              <span class="pill mono">Databricks</span>
+              <div class="credential-badge credential-badge-img" title="Databricks Certified Generative AI Engineer Associate Badge">
+                <img src="assets/images/badges/databricks-genai.png" alt="Databricks Certified Generative AI Engineer Associate badge" />
+              </div>
+            </div>
             <h3>Certified Generative AI Engineer Associate</h3>
             <p>Production GenAI pipelines, retrieval architectures, and evaluation on Databricks.</p>
             <div class="card-footer">
@@ -232,7 +242,12 @@
             </div>
           </div>
           <div class="card credential-card">
-            <span class="pill mono">Databricks</span>
+            <div class="credential-top">
+              <span class="pill mono">Databricks</span>
+              <div class="credential-badge credential-badge-img" title="Databricks Certified Context Engineer Associate Badge">
+                <img src="assets/images/badges/databricks-context.png" alt="Databricks Certified Context Engineer Associate badge" />
+              </div>
+            </div>
             <h3>Certified Context Engineer Associate</h3>
             <p>Structured context design, prompt engineering, and grounding for enterprise LLMs.</p>
             <div class="card-footer">
@@ -240,7 +255,12 @@
             </div>
           </div>
           <div class="card credential-card">
-            <span class="pill mono">Fractal Analytics</span>
+            <div class="credential-top">
+              <span class="pill mono">Fractal Analytics</span>
+              <div class="credential-badge credential-badge-img" title="Fractal Analytics GenAI Associate Badge">
+                <img src="assets/images/badges/fractal-genai.png" alt="Fractal Analytics GenAI Associate badge" />
+              </div>
+            </div>
             <h3>GenAI Associate</h3>
             <p>Enterprise generative AI engineering, retrieval patterns, and production application design.</p>
             <div class="card-footer">
@@ -248,7 +268,12 @@
             </div>
           </div>
           <div class="card credential-card">
-            <span class="pill mono">Fractal Analytics</span>
+            <div class="credential-top">
+              <span class="pill mono">Fractal Analytics</span>
+              <div class="credential-badge credential-badge-img" title="Fractal Analytics LLMOps Associate Badge">
+                <img src="assets/images/badges/fractal-llmops.png" alt="Fractal Analytics LLMOps Associate badge" />
+              </div>
+            </div>
             <h3>LLMOps Associate</h3>
             <p>Production LLM operations, observability, evaluation, and deployment lifecycle.</p>
             <div class="card-footer">
@@ -256,7 +281,12 @@
             </div>
           </div>
           <div class="card credential-card">
-            <span class="pill mono">Coursera</span>
+            <div class="credential-top">
+              <span class="pill mono">Coursera</span>
+              <div class="credential-badge credential-badge-img" title="Coursera Certificate">
+                <img src="assets/images/badges/coursera-ai.jpg" alt="Coursera Rethink How You Decide with AI certificate" style="object-fit: cover;" />
+              </div>
+            </div>
             <h3>Rethink How You Decide with AI</h3>
             <p>Strategic AI decision-making and framing real-world business problems with artificial intelligence.</p>
             <div class="card-footer">
@@ -300,11 +330,11 @@
             <div class="form-group">
               <label class="form-label">Topic</label>
               <div class="intent-pills" role="radiogroup" aria-label="Topic">
-                <button type="button" class="intent-pill active" role="radio" aria-checked="true" data-intent="Role / Opportunity">Role / Opportunity</button>
-                <button type="button" class="intent-pill" role="radio" aria-checked="false" data-intent="Research / Collaboration">Research / Collaboration</button>
+                <button type="button" class="intent-pill active" role="radio" aria-checked="true" data-intent="Research / Collaboration">Research / Collaboration</button>
                 <button type="button" class="intent-pill" role="radio" aria-checked="false" data-intent="Workshop / Speaking">Workshop / Speaking</button>
+                <button type="button" class="intent-pill" role="radio" aria-checked="false" data-intent="Role / Opportunity">Role / Opportunity</button>
               </div>
-              <input type="hidden" id="inquiry-intent" name="intent" value="Role / Opportunity" />
+              <input type="hidden" id="inquiry-intent" name="intent" value="Research / Collaboration" />
             </div>
             <div class="form-row">
               <div class="form-group">
@@ -324,6 +354,7 @@
               <label class="form-label" for="message">Message</label>
               <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="Share context about the role or topic..." required></textarea>
             </div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
             <div class="form-actions">
               <button id="submit-btn" class="btn btn-primary" type="submit">Send Message</button>
               <span id="form-status" class="form-status" role="status" aria-live="polite"></span>
@@ -356,6 +387,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="assets/js/script.js?v=9"></script>
+  <script src="assets/js/script.js?v=11"></script>
 </body>
 </html>
